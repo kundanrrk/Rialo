@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rialo – Bet Bold. Win Big.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --bg: #080A0E;
+    --surface: #0F1218;
+    --surface2: #161B24;
+    --surface3: #1E2533;
+    --border: rgba(201,168,76,0.18);
+    --text: #E8EAF0;
+    --muted: #7A8299;
+    --green: #27C97A;
+    --red: #E83B3B;
+    --blue: #3B8AE8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    background: rgba(8,10,14,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(201,168,76,0.4);
+    user-select: none;
+  }
+  .nav-logo span { color: var(--text); }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .btn {
+    padding: 9px 22px;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: #0A0800;
+  }
+  .btn-gold:hover {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(59,138,232,0.05) 0%, transparent 60%),
+      linear-gradient(180deg, #080A0E 0%, #0B0E14 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 70% 50%, black 0%, transparent 80%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .accent { color: var(--gold); display: block; }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 40px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .hero-visual {
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LIVE TICKER ── */
+  .ticker-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 0;
+    height: 44px;
+    display: flex; align-items: center;
+  }
+  .ticker-label {
+    flex-shrink: 0;
+    padding: 0 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    height: 100%;
+    display: flex; align-items: center;
+    border-right: 1px solid var(--border);
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker 35s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 30px;
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+  }
+  .ticker-item .sport-icon { font-size: 16px; }
+  .ticker-item .teams { color: var(--text); }
+  .ticker-item .odds {
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .ticker-item .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--surface3);
+    margin-left: 20px;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION ── */
+  section { padding: 80px 40px; }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+  }
+  .section-title span { color: var(--gold); }
+  .section-sub {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .view-all {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .view-all:hover { border-color: var(--gold); }
+
+  /* ── SPORTS NAV ── */
+  .sports-nav {
+    display: flex; gap: 8px; overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    margin-bottom: 32px;
+  }
+  .sport-tab {
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sport-tab:hover { border-color: var(--gold); color: var(--text); }
+  .sport-tab.active {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .sport-tab .emoji { font-size: 18px; }
+
+  /* ── MATCH CARDS ── */
+  .matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .match-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .match-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .match-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .match-card:hover::before { opacity: 1; }
+
+  .match-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .match-league {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .match-live {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .match-live::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 1.5s infinite;
+  }
+  .match-time {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .match-teams {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .team {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    flex: 1;
+  }
+  .team-logo {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .team-name {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .score-display {
+    display: flex; align-items: center; gap: 8px;
+    flex-direction: column;
+  }
+  .score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+  .match-min {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(39,201,122,0.1);
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .vs-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--muted);
+  }
+
+  .match-odds {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .odd-btn {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 8px;
+    background: var(--surface2);
+    border: 1px solid var(--surface3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .odd-btn:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+  .odd-btn.selected {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+  }
+  .odd-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .odd-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .odd-btn:hover .odd-value,
+  .odd-btn.selected .odd-value { color: var(--gold); }
+
+  /* ── BET SLIP ── */
+  .bet-slip-toggle {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 200;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    transition: all 0.2s;
+  }
+  .bet-slip-toggle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(201,168,76,0.5);
+  }
+  .bet-count {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+
+  .bet-slip {
+    position: fixed;
+    bottom: 100px; right: 24px;
+    z-index: 199;
+    width: 320px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bet-slip.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .bet-slip-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid var(--border);
+  }
+  .bet-slip-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .bet-slip-body { padding: 16px; }
+  .bet-slip-empty {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .bet-slip-empty .icon { font-size: 36px; margin-bottom: 8px; }
+
+  .bet-selection {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .bet-sel-match { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .bet-sel-pick { font-size: 14px; font-weight: 700; }
+  .bet-sel-odd { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--gold); }
+  .bet-sel-remove {
+    position: absolute; top: 8px; right: 8px;
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 16px;
+    transition: color 0.2s;
+  }
+  .bet-sel-remove:hover { color: var(--red); }
+
+  .stake-row {
+    display: flex; gap: 8px; align-items: center;
+    margin-top: 12px;
+  }
+  .stake-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .stake-input:focus { border-color: var(--gold); }
+  .currency-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--muted);
+    padding: 0 4px;
+  }
+
+  .payout-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .payout-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .payout-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--green);
+  }
+
+  .btn-place {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #0A0800;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .btn-place:hover {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+  }
+
+  /* ── PROMOS ── */
+  .promos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .promo-card {
+    border-radius: 14px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .promo-card:hover { transform: translateY(-3px); }
+  .promo-card-1 { background: linear-gradient(135deg, #12180A 0%, #0F1A08 100%); }
+  .promo-card-2 { background: linear-gradient(135deg, #0A0E1A 0%, #081220 100%); }
+  .promo-card-3 { background: linear-gradient(135deg, #1A0A0A 0%, #160808 100%); }
+  .promo-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .promo-card-1 .promo-badge { background: rgba(39,201,122,0.15); color: var(--green); }
+  .promo-card-2 .promo-badge { background: rgba(59,138,232,0.15); color: var(--blue); }
+  .promo-card-3 .promo-badge { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  .promo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .promo-desc { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+
+  .promo-icon {
+    position: absolute;
+    right: 20px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 70px;
+    opacity: 0.15;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 60px 40px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 12px;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--text); }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; color: var(--muted); }
+  .responsible {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .resp-badge {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-visual { display: none; }
+    section { padding: 60px 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">RIAL<span>O</span></div>
+  <ul class="nav-links">
+    <li><a href="#sports">Sports</a></li>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#casino">Casino</a></li>
+    <li><a href="#promotions">Promos</a></li>
+    <li><a href="#">Results</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost">Log In</button>
+    <button class="btn btn-gold">Join Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Live Betting Now Open</div>
+    <h1>BET<br><span class="accent">BOLD.</span><br>WIN BIG.</h1>
+    <p class="hero-sub">The world's sharpest odds. Thousands of markets. Real-time in-play betting on every major sport across the globe.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" style="padding: 13px 32px; font-size: 14px;">Start Betting</button>
+      <button class="btn btn-ghost" style="padding: 13px 32px; font-size: 14px;">View Odds</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Events / Month</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1.2M</div>
+        <div class="stat-label">Active Players</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">99.4%</div>
+        <div class="stat-label">Payout Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating card visual -->
+  <div class="hero-visual">
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+        <span style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--green);">● LIVE NOW</span>
+        <span style="font-family:'DM Mono',monospace; font-size:12px; color:var(--muted);">74'</span>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+        <div style="text-align:center;">
+          <div style="font-size:32px; margin-bottom:6px;">🔵</div>
+          <div style="font-size:15px; font-weight:700;">Man City</div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:48px; color:var(--gold); letter-spacing:6px;">2 – 1</div>
+        <div style="text-align:center;">
+          <div style="font-size:32px; margin-bottom:6px;">🔴</div>
+          <div style="font-size:15px; font-weight:700;">Arsenal</div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div class="odd-btn" onclick="this.classList.toggle('selected')">
+          <div class="odd-label">Home</div>
+          <div class="odd-value">1.65</div>
+        </div>
+        <div class="odd-btn" onclick="this.classList.toggle('selected')">
+          <div class="odd-label">Draw</div>
+          <div class="odd-value">3.80</div>
+        </div>
+        <div class="odd-btn" onclick="this.classList.toggle('selected')">
+          <div class="odd-label">Away</div>
+          <div class="odd-value">4.20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">⚡ Live Odds</div>
+  <div style="overflow:hidden; flex:1;">
+    <div class="ticker-track" id="ticker">
+      <div class="ticker-item"><span class="sport-icon">⚽</span><span class="teams">Barcelona vs Real Madrid</span>&nbsp;<span class="odds">H 2.10 · D 3.40 · A 3.20</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🏀</span><span class="teams">Lakers vs Warriors</span>&nbsp;<span class="odds">H 1.85 · A 1.95</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🎾</span><span class="teams">Djokovic vs Alcaraz</span>&nbsp;<span class="odds">D 1.55 · A 2.45</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🏏</span><span class="teams">India vs Australia (T20)</span>&nbsp;<span class="odds">IND 1.70 · AUS 2.10</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">⚽</span><span class="teams">PSG vs Bayern Munich</span>&nbsp;<span class="odds">H 2.30 · D 3.10 · A 3.00</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🥊</span><span class="teams">Fury vs Joshua III</span>&nbsp;<span class="odds">F 1.90 · J 1.90</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🏈</span><span class="teams">Chiefs vs Cowboys</span>&nbsp;<span class="odds">H 1.75 · A 2.05</span><span class="dot"></span></div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><span class="sport-icon">⚽</span><span class="teams">Barcelona vs Real Madrid</span>&nbsp;<span class="odds">H 2.10 · D 3.40 · A 3.20</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🏀</span><span class="teams">Lakers vs Warriors</span>&nbsp;<span class="odds">H 1.85 · A 1.95</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🎾</span><span class="teams">Djokovic vs Alcaraz</span>&nbsp;<span class="odds">D 1.55 · A 2.45</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🏏</span><span class="teams">India vs Australia (T20)</span>&nbsp;<span class="odds">IND 1.70 · AUS 2.10</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">⚽</span><span class="teams">PSG vs Bayern Munich</span>&nbsp;<span class="odds">H 2.30 · D 3.10 · A 3.00</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🥊</span><span class="teams">Fury vs Joshua III</span>&nbsp;<span class="odds">F 1.90 · J 1.90</span><span class="dot"></span></div>
+      <div class="ticker-item"><span class="sport-icon">🏈</span><span class="teams">Chiefs vs Cowboys</span>&nbsp;<span class="odds">H 1.75 · A 2.05</span><span class="dot"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SPORTS BETTING -->
+<section id="sports">
+  <div class="section-header">
+    <div>
+      <div class="section-sub">Top Markets</div>
+      <div class="section-title">Featured <span>Matches</span></div>
+    </div>
+    <a href="#" class="view-all">View All Markets →</a>
+  </div>
+
+  <!-- Sport Tabs -->
+  <div class="sports-nav">
+    <div class="sport-tab active" onclick="setTab(this)"><span class="emoji">⚽</span> Football</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🏀</span> Basketball</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🎾</span> Tennis</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🏏</span> Cricket</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🥊</span> Boxing</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🏈</span> American Football</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🏒</span> Hockey</div>
+    <div class="sport-tab" onclick="setTab(this)"><span class="emoji">🎮</span> Esports</div>
+  </div>
+
+  <!-- Match Cards -->
+  <div class="matches-grid" id="matchesGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- PROMOTIONS -->
+<section id="promotions" style="background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.03) 50%, transparent 100%);">
+  <div class="section-header">
+    <div>
+      <div class="section-sub">Exclusive Offers</div>
+      <div class="section-title">Boost Your <span>Winnings</span></div>
+    </div>
+    <a href="#" class="view-all">All Promotions →</a>
+  </div>
+
+  <div class="promos-grid reveal">
+    <div class="promo-card promo-card-1">
+      <div class="promo-badge">New Players</div>
+      <div class="promo-title">100% WELCOME BONUS UP TO ₹20,000</div>
+      <div class="promo-desc">Double your first deposit and start betting with twice the power. T&Cs apply.</div>
+      <button class="btn btn-gold" style="position:relative; z-index:1;">Claim Bonus</button>
+      <div class="promo-icon">🎁</div>
+    </div>
+
+    <div class="promo-card promo-card-2">
+      <div class="promo-badge">Daily Offer</div>
+      <div class="promo-title">FREE BET EVERY MONDAY UP TO ₹500</div>
+      <div class="promo-desc">Kickstart your week with a free bet on any sport. Lose nothing, gain everything.</div>
+      <button class="btn btn-ghost" style="position:relative; z-index:1;">Learn More</button>
+      <div class="promo-icon">📅</div>
+    </div>
+
+    <div class="promo-card promo-card-3">
+      <div class="promo-badge">VIP Exclusive</div>
+      <div class="promo-title">ACCUMULATOR BOOST — UP TO 70% EXTRA</div>
+      <div class="promo-desc">Stack your picks and watch your potential payout multiply with our acca boost feature.</div>
+      <button class="btn btn-gold" style="position:relative; z-index:1;">Go Acca</button>
+      <div class="promo-icon">🚀</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">RIALO</div>
+      <p>Your premier destination for sports betting. Trusted by millions. Licensed and regulated for fair play.</p>
+      <div style="display:flex; gap:10px; margin-top:20px;">
+        <div class="resp-badge">18+</div>
+        <div class="resp-badge">Play Responsibly</div>
+        <div class="resp-badge">Licensed</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Sports</h4>
+      <ul>
+        <li><a href="#">Football</a></li>
+        <li><a href="#">Cricket</a></li>
+        <li><a href="#">Basketball</a></li>
+        <li><a href="#">Tennis</a></li>
+        <li><a href="#">Kabaddi</a></li>
+        <li><a href="#">Esports</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Rialo</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Affiliates</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Live Chat</a></li>
+        <li><a href="#">Responsible Gaming</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Rialo Ltd. All rights reserved. Gambling can be addictive. Please play responsibly.</p>
+    <div class="responsible">
+      <div class="resp-badge">GamCare</div>
+      <div class="resp-badge">GamStop</div>
+      <div class="resp-badge">BeGambleAware</div>
+    </div>
+  </div>
+</footer>
+
+<!-- BET SLIP TOGGLE -->
+<button class="bet-slip-toggle" onclick="toggleBetSlip()">
+  🎫
+  <div class="bet-count" id="betCount">0</div>
+</button>
+
+<!-- BET SLIP PANEL -->
+<div class="bet-slip" id="betSlip">
+  <div class="bet-slip-header">
+    <span class="bet-slip-title">Bet Slip</span>
+    <button onclick="toggleBetSlip()" style="background:none; border:none; color:var(--muted); cursor:pointer; font-size:18px;">✕</button>
+  </div>
+  <div class="bet-slip-body" id="betSlipBody">
+    <div class="bet-slip-empty">
+      <div class="icon">🎯</div>
+      <p>Pick your selections and they'll appear here.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── MATCH DATA ──
+  const matches = [
+    { id:1, league:'Premier League', teams:['Man City','Arsenal'], emojis:['🔵','🔴'], score:'2–1', min:'74\'', live:true, odds:[1.65, 3.80, 4.20] },
+    { id:2, league:'La Liga', teams:['Barcelona','Real Madrid'], emojis:['🔵','⬜'], score:null, time:'Sat 21:00', live:false, odds:[2.10, 3.40, 3.20] },
+    { id:3, league:'Champions League', teams:['PSG','Bayern Munich'], emojis:['🔵','🔴'], score:'1–1', min:'52\'', live:true, odds:[2.30, 3.10, 3.00] },
+    { id:4, league:'Serie A', teams:['Juventus','AC Milan'], emojis:['⬛','🔴'], score:null, time:'Sun 20:45', live:false, odds:[2.50, 3.20, 2.80] },
+    { id:5, league:'Bundesliga', teams:['Dortmund','Leverkusen'], emojis:['🟡','🔴'], score:'0–0', min:'31\'', live:true, odds:[2.20, 3.30, 3.10] },
+    { id:6, league:'Ligue 1', teams:['Monaco','Marseille'], emojis:['⬜','🔵'], score:null, time:'Fri 21:00', live:false, odds:[1.90, 3.50, 3.90] },
+  ];
+
+  let betSelections = [];
+  let slipOpen = false;
+
+  function renderMatches() {
+    const grid = document.getElementById('matchesGrid');
+    grid.innerHTML = matches.map(m => `
+      <div class="match-card reveal">
+        <div class="match-meta">
+          <span class="match-league">${m.league}</span>
+          ${m.live ? '<span class="match-live">Live</span>' : `<span class="match-time">${m.time}</span>`}
+        </div>
+        <div class="match-teams">
+          <div class="team">
+            <div class="team-logo">${m.emojis[0]}</div>
+            <div class="team-name">${m.teams[0]}</div>
+          </div>
+          <div class="score-display">
+            ${m.live
+              ? `<div class="score">${m.score}</div><div class="match-min">${m.min}</div>`
+              : `<div class="vs-text">VS</div>`
+            }
+          </div>
+          <div class="team">
+            <div class="team-logo">${m.emojis[1]}</div>
+            <div class="team-name">${m.teams[1]}</div>
+          </div>
+        </div>
+        <div class="match-odds">
+          <div class="odd-btn" onclick="selectOdd(this, ${m.id}, '${m.teams[0]}', ${m.odds[0]}, '${m.teams[0]} vs ${m.teams[1]}')">
+            <div class="odd-label">1 — Home</div>
+            <div class="odd-value">${m.odds[0].toFixed(2)}</div>
+          </div>
+          <div class="odd-btn" onclick="selectOdd(this, ${m.id+'D'}, 'Draw', ${m.odds[1]}, '${m.teams[0]} vs ${m.teams[1]}')">
+            <div class="odd-label">X — Draw</div>
+            <div class="odd-value">${m.odds[1].toFixed(2)}</div>
+          </div>
+          <div class="odd-btn" onclick="selectOdd(this, ${m.id}, '${m.teams[1]}', ${m.odds[2]}, '${m.teams[0]} vs ${m.teams[1]}')">
+            <div class="odd-label">2 — Away</div>
+            <div class="odd-value">${m.odds[2].toFixed(2)}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    setTimeout(revealVisible, 100);
+  }
+
+  function selectOdd(btn, id, pick, odd, matchName) {
+    const selId = id + '_' + pick;
+    const existing = betSelections.findIndex(s => s.id === selId);
+    if (existing >= 0) {
+      betSelections.splice(existing, 1);
+      btn.classList.remove('selected');
+    } else {
+      betSelections.push({ id: selId, pick, odd, matchName });
+      btn.classList.add('selected');
+    }
+    updateBetSlip();
+  }
+
+  function updateBetSlip() {
+    const body = document.getElementById('betSlipBody');
+    const count = document.getElementById('betCount');
+
+    count.textContent = betSelections.length;
+    count.style.display = betSelections.length > 0 ? 'flex' : 'none';
+
+    if (betSelections.length === 0) {
+      body.innerHTML = `
+        <div class="bet-slip-empty">
+          <div class="icon">🎯</div>
+          <p>Pick your selections and they'll appear here.</p>
+        </div>`;
+      return;
+    }
+
+    const totalOdds = betSelections.reduce((acc, s) => acc * s.odd, 1);
+    const stakeVal = parseFloat(document.getElementById('stakeField')?.value || 100);
+    const payout = (stakeVal * totalOdds).toFixed(2);
+
+    body.innerHTML = `
+      ${betSelections.map(s => `
+        <div class="bet-selection">
+          <div class="bet-sel-match">${s.matchName}</div>
+          <div class="bet-sel-pick">${s.pick}</div>
+          <div class="bet-sel-odd">${s.odd.toFixed(2)}</div>
+          <button class="bet-sel-remove" onclick="removeSelection('${s.id}')">✕</button>
+        </div>
+      `).join('')}
+      <div class="stake-row">
+        <span class="currency-label">₹</span>
+        <input class="stake-input" type="number" id="stakeField" value="100" min="10" oninput="recalcPayout(this.value)" />
+      </div>
+      <div class="payout-row">
+        <span class="payout-label">Total Odds: ${totalOdds.toFixed(2)}</span>
+        <span class="payout-value">₹${payout}</span>
+      </div>
+      <button class="btn-place" onclick="placeBet()">Place Bet →</button>
+    `;
+  }
+
+  function recalcPayout(val) {
+    const totalOdds = betSelections.reduce((acc, s) => acc * s.odd, 1);
+    const payout = (parseFloat(val || 0) * totalOdds).toFixed(2);
+    const el = document.querySelector('.payout-value');
+    if (el) el.textContent = '₹' + payout;
+  }
+
+  function removeSelection(id) {
+    betSelections = betSelections.filter(s => s.id !== id);
+    document.querySelectorAll('.odd-btn.selected').forEach(btn => {
+      // crude reset - rebuild
+    });
+    updateBetSlip();
+    renderMatches();
+    betSelections.forEach(s => {
+      // reapply selected states after re-render is tricky; simpler to just update slip
+    });
+  }
+
+  function placeBet() {
+    alert('🎉 Bet placed successfully! Good luck!');
+    betSelections = [];
+    updateBetSlip();
+    renderMatches();
+    toggleBetSlip();
+  }
+
+  function toggleBetSlip() {
+    slipOpen = !slipOpen;
+    document.getElementById('betSlip').classList.toggle('open', slipOpen);
+  }
+
+  function setTab(el) {
+    document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── SCROLL REVEAL ──
+  function revealVisible() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', revealVisible);
+
+  // ── ODDS FLUCTUATION ──
+  function fluctuateOdds() {
+    matches.forEach(m => {
+      m.odds = m.odds.map(o => {
+        const delta = (Math.random() - 0.5) * 0.08;
+        return Math.max(1.05, parseFloat((o + delta).toFixed(2)));
+      });
+    });
+    renderMatches();
+  }
+  setInterval(fluctuateOdds, 7000);
+
+  // ── INIT ──
+  renderMatches();
+  setTimeout(revealVisible, 300);
+</script>
+</body>
+</html>
